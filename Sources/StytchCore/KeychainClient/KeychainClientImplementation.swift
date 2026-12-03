@@ -201,7 +201,6 @@ final class KeychainClientImplementation: KeychainClient {
             }
             var parameters: [CFString: AnyObject] = [kSecAttrSynchronizable: kSecAttrSynchronizableAny]
             if item.kind == .encryptionKey {
-                parameters[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
                 try tryRemovingItem(item.baseQuery.merging(parameters))
             } else {
                 // recursively check each potential type of access control flag
