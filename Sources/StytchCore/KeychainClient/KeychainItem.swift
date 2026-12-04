@@ -47,10 +47,9 @@ struct KeychainItem {
             querySegment[kSecAttrAccessControl] = accessControl
         }
 
-        // Make the encryption key available after first unlock
+        // Make the encryption key available after first unlock, and never restorable onto another device
         if kind == .encryptionKey {
-            querySegment[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
-            // or use kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly if you do not want sync
+            querySegment[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         }
 
         return querySegment

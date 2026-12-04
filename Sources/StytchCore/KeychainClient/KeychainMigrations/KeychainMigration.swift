@@ -12,6 +12,7 @@ extension KeychainClient {
             KeychainMigration2.self,
             KeychainMigration3.self,
             KeychainMigration4.self,
+            KeychainMigration5.self,
         ]
     }
 }
